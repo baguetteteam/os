@@ -7,13 +7,9 @@
     0xf6b8f4b39de7d1ae, 0xfab91a6940fcb9cf, \
     0x785c6ed015d3e316, 0x181e920a7852b9d9
 
-#define LIMINE_BASE_REVISION(N) \
-    uint64_t limine_base_revision[3] = { \
-        0xf9562b2d5c95a6c8, 0x6a7b384944536bdc, (N) \
-    }
-
-#define LIMINE_BASE_REVISION_SUPPORTED \
-    (limine_base_revision[2] == 0)
+#define LIMINE_FRAMEBUFFER_REQUEST_ID \
+    0x9d5827dcd881dd75, 0xa3148604f6fab11b, \
+    0xc7b1dd30df4c8b88, 0x0a82e883a194f07b
 
 struct limine_framebuffer {
     void *address;
@@ -46,9 +42,5 @@ struct limine_framebuffer_request {
     uint64_t revision;
     struct limine_framebuffer_response *response;
 };
-
-#define LIMINE_FRAMEBUFFER_REQUEST \
-    { 0x9d5827dcd881dd75, 0xa3148604f6fab11b, \
-      0x0a1c1a3b4c5d6e7f, 0x1122334455667788 }
 
 #endif
