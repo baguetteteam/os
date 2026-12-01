@@ -17,12 +17,7 @@ static volatile uint64_t base_revision[3] = {
 
 __attribute__((used, section(".limine_requests")))
 static volatile struct limine_framebuffer_request framebuffer_request = {
-    .id = {
-        0x9d5827dcd881dd75,
-        0xa3148604f6fab11b,
-        0x0a1c1a3b4c5d6e7f,
-        0x1122334455667788
-    },
+    .id = { LIMINE_FRAMEBUFFER_REQUEST_ID },
     .revision = 0,
     .response = NULL
 };
@@ -156,10 +151,9 @@ void kmain(void) {
     clear_framebuffer(framebuffer);
 
     for (uint64_t y = 0; y < framebuffer->height; ++y) {
-        put_pixel(framebuffer, 0, y, 232, 117, 50);
-        put_pixel(framebuffer, 1, y, 232, 117, 50);
-        put_pixel(framebuffer, 2, y, 232, 117, 50);
-        put_pixel(framebuffer, 3, y, 232, 117, 50);
+        for (uint64_t x = 0; x < 4; ++x) {
+            put_pixel(framebuffer, x, y, 232, 117, 50);
+        }
     }
 
     const uint64_t text_width = 11u * 6u * 4u;
